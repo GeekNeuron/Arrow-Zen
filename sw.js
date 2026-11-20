@@ -1,6 +1,6 @@
 // Arrow Zen service worker: precaches the app shell so the game runs offline.
 // Bump VERSION whenever you ship new files so old caches are dropped.
-const VERSION='arrow-zen-v22';
+const VERSION='arrow-zen-v27';
 const CORE=[
  "./",
  "index.html",
@@ -513,10 +513,9 @@ const CORE=[
  "assets/shapes/e_1fada.png",
  "assets/shapes/e_1fadb.png",
  "assets/shapes/e_1fae7.png",
- "assets/fonts/Vazirmatn-Variable.woff2",
- "assets/shapes/ufo.png"
+ "assets/fonts/Vazirmatn-Variable.woff2"
 ];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp))}return res}).catch(()=>caches.match('index.html')));return}
