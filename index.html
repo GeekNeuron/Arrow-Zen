@@ -162,6 +162,11 @@ html.hc .card,html.hc .row,html.hc .panel,html.hc .tile,html.hc .lv{border:2px s
 #speedSel .spd{width:58px;height:39px;fill:currentColor;display:block;transition:transform .25s}
 #speedSel button.on .spd{transform:scale(1.06)}
 #speedSel button span{line-height:1.2}
+/* desktop settings: cards are packed into 2 (3 on wide screens) columns; phones keep the single column */
+.scols{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:16px;align-items:start}
+.scol{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media(min-width:1140px) and (min-height:520px){#settings{padding-inline:max(32px,calc((100% - 1320px)/2))}}
+@media(min-width:1500px) and (min-height:520px){#settings{padding-inline:max(32px,calc((100% - 1560px)/2))}}
 .thms{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .thm{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 6px 9px;border-radius:15px;background:var(--btn);border:2px solid transparent;color:var(--btnfg);font-size:12px;font-weight:700;text-align:center;line-height:1.2;transition:transform .12s,background .2s}
 .thm svg{display:block;width:100%;height:auto;border-radius:10px}.thm.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--btn))}

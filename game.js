@@ -563,3 +563,14 @@ if(AND){new MutationObserver(()=>andCall('setInGame',!$('game').hidden)).observe
 theme();applyLang();show('home');remCheck();addEventListener('resize',()=>{moveBub(false);segAll(false)});document.querySelectorAll('.seg').forEach(el=>segObs.observe(el,{attributes:true,attributeFilter:['class'],subtree:true,childList:true}));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>moveBub(false));resize();requestAnimationFrame(draw);
 if(!AND&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
+// Settings on desktop: pack the cards into 2 (wide screens: 3) columns so there are no tall empty gaps; phones keep one column.
+(()=>{const root=document.getElementById('settings');if(!root)return;const all=[...root.children],hd=all[0],note=all[all.length-1],mid=all.slice(1,-1);
+ const stcol=mid.find(e=>e.classList.contains('stcol')),theme=mid.find(e=>e.querySelector&&e.querySelector('.thms')),speed=mid.find(e=>e.querySelector&&e.querySelector('#speedSel'));
+ const rest=mid.filter(e=>e!==stcol&&e!==theme&&e!==speed);let cols=0;
+ const fill=(n)=>{if(n===cols)return;cols=n;root.querySelectorAll(':scope>.scols').forEach(e=>e.remove());
+  if(n===1){mid.forEach(e=>root.insertBefore(e,note));return}
+  const wrap=document.createElement('div');wrap.className='scols';wrap.style.setProperty('--n',n);
+  const groups=n===3?[[stcol],[theme],[speed,...rest]]:[[stcol,speed,...rest.slice(0,1)],[theme,...rest.slice(1)]];
+  groups.forEach(g=>{const c=document.createElement('div');c.className='scol';g.filter(Boolean).forEach(e=>c.appendChild(e));wrap.appendChild(c)});root.insertBefore(wrap,note)};
+ const calc=()=>fill(innerHeight>=520&&innerWidth>=1500?3:innerHeight>=520&&innerWidth>=860?2:1);
+ calc();addEventListener('resize',calc)})();
