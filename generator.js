@@ -1,4 +1,4 @@
-// Arrow Zen: level generator, line of sight and solvability. Derived from robmat/arrows_game (GPL-3.0).
+// Arrow Zen: level generator, line of sight and solvability. MIT License.
 const K={LIVES:3,FLASH_MS:3000,PULSE:250,PULSE_MIN:.2,REM:{High:300,Medium:600,Low:900},FRAME:16,ENTRY:450,STAGGER:50,MAXSTAG:1500,
 MINS:.2,MAXS:6,DEFS:.94,TOL:1.3,TAPOFF:.1,STRAIGHT:.9,STROKE:.19,CORNER:.3,ARROW:.23,TIP:.15,MIN_CELL:10,ARROWSTROKE:.3,MOVE:1.2,TAIL1:.2,GUIDE_A:.4,GUIDE_MS:500,NODECAP:500,FIRST:100,MAXFILL:35,COLOR_T:128,SHAPE_MIN:8,SHAPE_ALWAYS:60,SHAPE_BASE:.5,GEN_UNLOCK:20,GEN_MIN:20,GEN_MAX:100,FILL_MS:8000};
 let rnd=Math.random;

@@ -1,6 +1,6 @@
 # Arrow Zen
 
-An arrow-snake puzzle for the browser, in plain Canvas + JavaScript with no dependencies. English and Persian (RTL), 24 colour themes (dark and light), installable and playable offline.
+An arrow-snake puzzle for the browser, in plain Canvas + JavaScript with no dependencies. seven languages (English, Spanish, Portuguese, Indonesian, Turkish, Persian and Arabic; Persian and Arabic are right-to-left), 24 colour themes (dark and light), installable and playable offline.
 
 **License: MIT** (see `LICENSE`). The game logic is shared with the Arrow Zen Android project. Third-party assets keep their own licenses: see `THIRD_PARTY_NOTICES.md`.
 
@@ -55,3 +55,6 @@ the daily reminder and system-bar colours through `window.AndroidBridge`. In a n
 exist and nothing in the page changes. The hooks live at the end of `game.js` (search for `AND`), the host contract is
 documented in the Android README, and `window.azBack`, `window.azAdResult`, `window.azInterstitialDone` and
 `window.azReminder` are the entry points the shell calls.
+
+## Info section (Settings)
+Fill in the `INFO` object in `game.js` when you are ready: `developer`, `email`, `website`, `privacy`, `terms`. Empty fields are not shown. Keep `INFO.version` equal to the app version.
