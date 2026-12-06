@@ -58,3 +58,6 @@ documented in the Android README, and `window.azBack`, `window.azAdResult`, `win
 
 ## Info section (Settings)
 Fill in the `INFO` object in `game.js` when you are ready: `developer`, `email`, `website`, `privacy`, `terms`. Empty fields are not shown. Keep `INFO.version` equal to the app version.
+
+## Saved data
+Progress is kept in the browser's local storage for this site. It survives closing the browser and rebooting. It is lost only if you clear the site data, use a private window, or the browser evicts it; after your first cleared level the game asks the browser to treat its storage as persistent to avoid that. Install the page as an app (or use the Android / Windows apps) for the most robust storage.
